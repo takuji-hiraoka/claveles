@@ -1,0 +1,73 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026 OptQC Corp.
+# This file is distributed under the same license as the Claveles package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Claveles\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 21:27+0900\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: OptQC Corp.\n"
+"Language-Team: ja\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "Installation"
+msgstr "インストール"
+
+msgid "Claveles has been tested in the following environments:"
+msgstr "Clavelesは次の環境で動作を確認しています。"
+
+msgid "**Python**: 3.10, 3.11, 3.12, 3.13"
+msgstr "**Python**：3.10、3.11、3.12、3.13"
+
+msgid "**OS**:"
+msgstr "**OS**："
+
+msgid "Linux (Ubuntu 24.04 LTS recommended; WSL2 on Windows 11 is also supported)"
+msgstr "Linux（Ubuntu 24.04 LTSを推奨。Windows 11のWSL2にも対応）"
+
+msgid "Windows 11"
+msgstr "Windows 11"
+
+msgid "macOS (Apple silicon, ARM64)"
+msgstr "macOS（Appleシリコン、ARM64）"
+
+msgid "Before proceeding, check that your Python is **3.10 or higher**:"
+msgstr "先に進む前に、Pythonが**3.10以上**であることを確かめてください。"
+
+msgid "Install"
+msgstr "インストールする"
+
+#, python-brace-format
+msgid "`claveles` is a meta-package: it installs `claveles-core`, the SDK itself, together with `claveles-simulator`, the local simulator that {py:class}`~claveles.client.SimulatorClient` runs on. That is everything this documentation needs."
+msgstr "`claveles`はメタパッケージで、SDK本体の`claveles-core`と、{py:class}`~claveles.client.SimulatorClient`が使うローカルのシミュレータ`claveles-simulator`をまとめてインストールします。このドキュメントで必要なものは、これですべてそろいます。"
+
+msgid "If you do not want the simulator — when the circuits only ever go to the machine, for instance — install the core package on its own instead:"
+msgstr "シミュレータが要らない場合（回路を実機にしか送らない場合など）は、代わりにコアパッケージだけをインストールしてください。"
+
+#, python-brace-format
+msgid "Building circuits and submitting them to the machine works either way; what a simulator-less install cannot do is run {py:class}`~claveles.client.SimulatorClient`."
+msgstr "回路を組んで実機に投入することは、どちらのインストールでもできます。シミュレータなしのインストールでできないのは、{py:class}`~claveles.client.SimulatorClient`の実行です。"
+
+msgid "Extras"
+msgstr "追加の依存関係（extras）"
+
+msgid "`claveles-core` carries one extra, `dev`, which pulls in the test and documentation tooling. It is for working on the SDK rather than using it:"
+msgstr "`claveles-core`には、テストとドキュメントのツールを入れるextra `dev`が1つあります。SDKを使うためではなく、SDKを開発するためのものです。"
+
+msgid "`dev` does not pull in `claveles-simulator`, so install `claveles` as well if the simulator is needed."
+msgstr "`dev`は`claveles-simulator`を含まないので、シミュレータが必要なら`claveles`もインストールしてください。"
+
+msgid "Verify the installation"
+msgstr "インストールを確かめる"
+
+msgid "Next: the [Quickstart](quickstart.ipynb) builds a circuit and runs it on the simulator."
+msgstr "次は[クイックスタート](quickstart.ipynb)です。回路を組み、シミュレータで実行します。"

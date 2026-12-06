@@ -1,0 +1,209 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026 OptQC Corp.
+# This file is distributed under the same license as the Claveles package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Claveles\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 21:27+0900\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: OptQC Corp.\n"
+"Language-Team: ja\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "Quickstart"
+msgstr "クイックスタート"
+
+msgid "This page builds one small circuit, runs it, reads the result back, and checks that the result says what it should."
+msgstr "このページでは、小さな回路を1つ組んで実行し、結果を読み出して、結果が期待どおりかを確かめます。"
+
+msgid "It runs on the **local simulator**, which needs no access to the quantum computer itself, so the code below works with nothing beyond a default `pip install claveles`, which brings the simulator with it; see [Installation](installation.md). Every cell is executed when this documentation is built, so the numbers and figures on this page are the ones the code actually produced."
+msgstr "**ローカルのシミュレータ**で実行するので、量子コンピュータ本体へのアクセスは要りません。下のコードは、標準の`pip install claveles`だけで動きます（シミュレータも一緒にインストールされます。[インストール](installation.md)を参照）。どのセルもこのドキュメントのビルド時に実行されているので、このページの数値と図は、コードが実際に出力したものです。"
+
+msgid "The page speaks the vocabulary of continuous-variable quantum optics. A **mode** is one oscillator of the light field — the thing a program computes with — and it carries two continuous quantities, the **quadratures** $x$ and $p$, which is what a measurement reads. If that is new, [Introduction to Quantum States](states.md) and [Introduction to Measurement](measurement.md) start from the beginning and need nothing from the SDK."
+msgstr "このページでは、連続量の量子光学の用語を使います。**モード**は光の場の1つの振動子で、プログラムが計算に使うものです。モードは2つの連続量、**直交位相振幅**$x$と$p$を持ち、測定で読み取るのはこの値です。初めての場合は、[量子状態入門](states.md)と[測定入門](measurement.md)が基礎から説明しています。SDKの知識は要りません。"
+
+msgid "The same kind of circuit runs on **the machine** — the optical quantum computer, not a simulation of it. Once this page makes sense, [Executing Circuit](execution.ipynb) is the next step."
+msgstr "同じ種類の回路は、**実機**（シミュレーションではなく、光量子コンピュータそのもの）でも動きます。このページの内容が分かったら、次は[回路の実行](execution.ipynb)に進んでください。"
+
+msgid "Three representations of a circuit"
+msgstr "回路の3つの表現"
+
+msgid "Claveles expresses a program in one of three representations. Which one you write depends on where the program runs, and you will normally write the first of them."
+msgstr "Clavelesでは、プログラムを3つの表現のいずれかで書きます。どれで書くかはプログラムを実行する場所によって決まり、通常は1つ目の表現で書きます。"
+
+msgid "Representation"
+msgstr "表現"
+
+msgid "What it is"
+msgstr "内容"
+
+msgid "Where you write one"
+msgstr "この表現で書く場面"
+
+msgid "**Circuit**"
+msgstr "**回路**"
+
+msgid "A continuous-variable circuit of modes and the operations applied to them, the form closest to how a circuit is usually drawn. See [Constructing Circuit Representation](circuit_repr.ipynb)."
+msgstr "モードと、そこに適用する操作からなる連続量の回路です。回路の一般的な描き方に最も近い形です。[回路表現の構築](circuit_repr.ipynb)を参照してください。"
+
+msgid "Almost always."
+msgstr "ほとんどの場合。"
+
+msgid "**Graph**"
+msgstr "**グラフ**"
+
+msgid "An intermediate form that has already been laid out on the machine's two-dimensional lattice of macronodes. See [Constructing Graph Representation](graph_repr.ipynb)."
+msgstr "実機のマクロノードの2次元格子の上に、すでに配置された中間的な形です。[グラフ表現の構築](graph_repr.ipynb)を参照してください。"
+
+msgid "When you want to control that layout yourself."
+msgstr "その配置を自分で制御したいとき。"
+
+msgid "**Machinery**"
+msgstr "**マシナリー**"
+
+msgid "The measurement angles the machine is actually driven with. See [Constructing Machinery Representation](machinery_repr.ipynb)."
+msgstr "実機を実際に動かす測定角度です。[マシナリー表現の構築](machinery_repr.ipynb)を参照してください。"
+
+msgid "When you want to control the machine directly."
+msgstr "実機を直接制御したいとき。"
+
+msgid "**On the machine**, execution needs a machinery representation. You do not have to write one: a circuit representation is converted to a graph representation and then to a machinery representation for you."
+msgstr "**実機**での実行には、マシナリー表現が必要です。自分で書く必要はありません。回路表現は、グラフ表現を経てマシナリー表現へ自動で変換されます。"
+
+msgid "**On the simulator**, all three run. A circuit representation runs as it is, with no conversion at all, and it can hold states the machine cannot prepare, such as Fock or GKP states."
+msgstr "**シミュレータ**では、3つの表現のどれでも実行できます。回路表現は変換なしでそのまま実行され、フォック状態やGKP状態のように実機では用意できない状態も扱えます。"
+
+msgid "The same program in two of them"
+msgstr "同じプログラムを2つの表現で"
+
+msgid "The image below is a circuit representation of two modes and five operations:"
+msgstr "下の図は、2つのモードと5つの操作からなる回路表現です。"
+
+#, python-brace-format
+msgid "Rotate mode `0` by $\\frac{\\pi}{4}$"
+msgstr "モード`0`を$\\frac{\\pi}{4}$だけ回転する"
+
+msgid "Displace mode `0` by the complex amplitude $\\alpha = 1 - i$"
+msgstr "モード`0`を複素振幅$\\alpha = 1 - i$だけ変位する"
+
+msgid "Perform a controlled-Z operation between mode `0` and mode `1`"
+msgstr "モード`0`とモード`1`の間に制御Z操作を適用する"
+
+#, python-brace-format
+msgid "Measure mode `0` at a measurement angle of $\\frac{\\pi}{2}$"
+msgstr "モード`0`を測定角度$\\frac{\\pi}{2}$で測定する"
+
+msgid "Measure mode `1` at a measurement angle of $0$"
+msgstr "モード`1`を測定角度$0$で測定する"
+
+msgid "See [Gates & Operations](primitives/gates.md) for what each of these operations does, and [Measurements](primitives/measurements.md) for the measurement itself."
+msgstr "それぞれの操作の働きは[ゲートと操作](primitives/gates.md)を、測定そのものは[測定](primitives/measurements.md)を参照してください。"
+
+msgid "circuit"
+msgstr ""
+
+msgid "Below is the graph representation of that same program. The twelve large circles are **macronodes**, and the four small circles inside each one are **micronodes**. A column of vertically aligned macronodes is a **step**, so this graph has `3` local macronodes per step and `4` steps."
+msgstr "下の図は、同じプログラムのグラフ表現です。12個の大きな円が**マクロノード**、それぞれの中にある4つの小さな円が**マイクロノード**です。縦に並んだマクロノードの1列を**ステップ**と呼びます。このグラフは、1ステップあたりのローカルマクロノードが`3`個で、ステップが`4`個です。"
+
+msgid "The blue micronodes carry mode `0`, which is transformed as it is teleported through four macronodes; the red ones carry mode `1`, which passes through three. Both modes are initialized at the macronode they start from and measured at the one they end at."
+msgstr "青のマイクロノードはモード`0`を運びます。モード`0`は、4つのマクロノードをテレポートされながら変換されます。赤のマイクロノードはモード`1`を運び、モード`1`は3つのマクロノードを通ります。どちらのモードも、最初のマクロノードで初期化され、最後のマクロノードで測定されます。"
+
+msgid "![graph](_images/quickstart_graph.svg)"
+msgstr ""
+
+msgid "graph"
+msgstr ""
+
+msgid "The rest of this page stays in the circuit representation."
+msgstr "このページの残りは、回路表現で進めます。"
+
+msgid "Building a circuit"
+msgstr "回路を組む"
+
+msgid "The circuit we will run rotates one mode and measures it:"
+msgstr "ここで実行する回路は、1つのモードを回転して測定します。"
+
+msgid "Three things are worth reading off that cell."
+msgstr "このセルからは、次の3点が読み取れます。"
+
+#, python-brace-format
+msgid "{py:class}`~claveles.circuit.CircuitRepr` holds the program, {py:meth}`~claveles.circuit.CircuitRepr.Q` names a mode, and `|` applies something to it. Operations come from {py:mod}`claveles.circuit.ops.std`, here {py:class}`~claveles.circuit.ops.std.PhaseRotation` and {py:class}`~claveles.circuit.ops.std.MeasureHomodyne`."
+msgstr "{py:class}`~claveles.circuit.CircuitRepr`がプログラムを保持し、{py:meth}`~claveles.circuit.CircuitRepr.Q`がモードを指定し、`|`でモードに何かを適用します。操作は{py:mod}`claveles.circuit.ops.std`にあり、ここでは{py:class}`~claveles.circuit.ops.std.PhaseRotation`と{py:class}`~claveles.circuit.ops.std.MeasureHomodyne`を使っています。"
+
+#, python-brace-format
+msgid "A **state is placed on the mode first**. The simulator has no squeezing level to invent, so it wants a state on every mode; the machine supplies its own squeezed states, so there you would leave the mode empty instead, or place {py:meth}`~claveles.circuit.state.QuantumState.hardware_squeezed` to choose only their angle. {ref}`sec:circuit-placing-states` covers both, and [Working with Quantum States](quantum_states.md) covers the state objects."
+msgstr "**最初にモードに状態を置きます**。シミュレータは自分でスクイーズの度合いを決められないので、すべてのモードに状態が必要です。実機は自前のスクイーズド状態を供給するので、実機向けにはモードを空のままにするか、{py:meth}`~claveles.circuit.state.QuantumState.hardware_squeezed`を置いて角度だけを指定します。両方の方法は{ref}`sec:circuit-placing-states`で、状態オブジェクトは[量子状態の扱い](quantum_states.md)で説明しています。"
+
+#, python-brace-format
+msgid "The state placement is an operation in the sequence like any other, so the figure draws it as the $|\\psi\\rangle$ box at the left of the mode line — a mode left empty has none. See {ref}`sec:circuit-drawing` for how to read a figure."
+msgstr "状態の配置も、ほかの操作と同じく操作列の1つです。そのため図では、モードの線の左端に$|\\psi\\rangle$の箱として描かれます（モードを空にした場合は描かれません）。図の読み方は{ref}`sec:circuit-drawing`を参照してください。"
+
+msgid "Running it"
+msgstr "実行する"
+
+#, python-brace-format
+msgid "A **client** decides where a program runs. {py:class}`~claveles.client.SimulatorClient` runs it here, in this process, and {py:attr}`~claveles.client.abstract.AbstractClient.n_shots` says how many times:"
+msgstr "プログラムをどこで実行するかは、**クライアント**が決めます。{py:class}`~claveles.client.SimulatorClient`はこのプロセスの中で実行し、{py:attr}`~claveles.client.abstract.AbstractClient.n_shots`が実行の回数を指定します。"
+
+#, python-brace-format
+msgid "{py:func}`~claveles.execute.execute` takes any representation and any client, and hands back an {py:class}`~claveles.execute.ExecutionResult`. Swapping the client for an {py:class}`~claveles.client.OptQCClient` runs it on the machine instead, once the state on mode `0` is one the machine takes, as above."
+msgstr "{py:func}`~claveles.execute.execute`は、どの表現とどのクライアントでも受け取り、{py:class}`~claveles.execute.ExecutionResult`を返します。クライアントを{py:class}`~claveles.client.OptQCClient`に替えれば、実機で実行されます。ただし、上で述べたとおり、モード`0`の状態を実機が受け付けるものにしておく必要があります。"
+
+msgid "Reading the result"
+msgstr "結果を読む"
+
+msgid "Indexing the result gives one shot, and a shot lists what each measurement read:"
+msgstr "結果にインデックスを付けると1ショット分が得られます。1ショットには、各測定が読み取った値が並んでいます。"
+
+#, python-brace-format
+msgid "Each entry is a {py:class}`~claveles.circuit.result.CircuitModeMeasuredValue`, carrying the {py:attr}`~claveles.circuit.result.CircuitModeMeasuredValue.mode` it read and the {py:attr}`~claveles.circuit.result.CircuitModeMeasuredValue.value` it got. A measurement consumes the mode it reads, so a mode appears at most once in a shot."
+msgstr "各要素は{py:class}`~claveles.circuit.result.CircuitModeMeasuredValue`で、読み取ったモード{py:attr}`~claveles.circuit.result.CircuitModeMeasuredValue.mode`と、得られた値{py:attr}`~claveles.circuit.result.CircuitModeMeasuredValue.value`を持ちます。測定は読み取ったモードを消費するので、1ショットの中に同じモードが2回以上現れることはありません。"
+
+#, python-brace-format
+msgid "That is the whole result for this circuit. A simulation can also hand back the quantum state each shot left behind, and the timings and other per-client details live on {py:attr}`~claveles.execute.ExecutionResult.client_result`; both are covered in [Simulating Circuit](simulation.ipynb)."
+msgstr "この回路の結果はこれですべてです。シミュレーションでは、各ショットの後に残った量子状態も受け取れます。実行時間などのクライアントごとの詳細は{py:attr}`~claveles.execute.ExecutionResult.client_result`にあります。どちらも[回路のシミュレーション](simulation.ipynb)で説明しています。"
+
+msgid "Checking that the rotation happened"
+msgstr "回転が起きたことを確かめる"
+
+#, python-brace-format
+msgid "One shot of a {ref}`homodyne measurement <sec:measurement-homodyne>` is a random number, so a single value says little. The **variance** over many shots does: it is the width of the state along the direction that was measured."
+msgstr "{ref}`ホモダイン測定 <sec:measurement-homodyne>`の1ショットは乱数なので、値1つからはほとんど何も分かりません。多数のショットにわたる**分散**なら分かります。分散は、測定した方向に沿った状態の幅です。"
+
+#, python-brace-format
+msgid "The input state is {ref}`squeezed <sec:states-squeezed>` along $x$, which makes it narrow in $x$ and broad in $p$. Rotating it by $\\frac{\\pi}{4}$ turns the narrow direction to $\\frac{\\pi}{4}$ as well. So sweeping the measurement angle $\\phi$ over $0, \\frac{\\pi}{8}, \\frac{\\pi}{4}, \\dots, \\pi$ should give the smallest variance at $\\phi = \\frac{\\pi}{4}$ and the largest a quarter turn away, at $\\phi = \\frac{3\\pi}{4}$."
+msgstr "入力状態は$x$方向に{ref}`スクイーズ <sec:states-squeezed>`されていて、$x$方向に狭く、$p$方向に広い状態です。これを$\\frac{\\pi}{4}$だけ回転すると、狭い方向も$\\frac{\\pi}{4}$に向きます。したがって、測定角度$\\phi$を$0, \\frac{\\pi}{8}, \\frac{\\pi}{4}, \\dots, \\pi$と動かすと、分散は$\\phi = \\frac{\\pi}{4}$で最小、そこから4分の1回転離れた$\\phi = \\frac{3\\pi}{4}$で最大になるはずです。"
+
+msgid "quickstart_multi_param"
+msgstr ""
+
+#, python-brace-format
+msgid "The variance is smallest at $\\frac{\\pi}{4}$ and largest at $\\frac{3\\pi}{4}$, as expected — that is the check. The exact values follow from the squeezing parameter, if you want them: for $r = 1$ the two extremes are $e^{-2r}/2 \\approx 0.068$ and $e^{2r}/2 \\approx 3.69$, in units where the vacuum variance is $\\frac{1}{2}$; the sampled values above sit near those. Plotted:"
+msgstr "期待どおり、分散は$\\frac{\\pi}{4}$で最小、$\\frac{3\\pi}{4}$で最大になっています。これで確認できました。正確な値はスクイーズのパラメータから決まります。$r = 1$のとき、真空の分散を$\\frac{1}{2}$とする単位で、両端の値は$e^{-2r}/2 \\approx 0.068$と$e^{2r}/2 \\approx 3.69$です。上でサンプリングした値は、これらに近い値になっています。グラフにすると次のとおりです。"
+
+msgid "Where to go next"
+msgstr "次に読むページ"
+
+msgid "[Constructing Circuit Representation](circuit_repr.ipynb) — the rest of what a circuit can hold: two-mode gates, feedforward, composition, saving and loading."
+msgstr "[回路表現の構築](circuit_repr.ipynb)：回路に入れられるその他の要素。2モードゲート、フィードフォワード、合成、保存と読み込み。"
+
+msgid "[Working with Quantum States](quantum_states.md) — the state objects, and what comes back from a simulation."
+msgstr "[量子状態の扱い](quantum_states.md)：状態オブジェクトと、シミュレーションから返ってくるもの。"
+
+msgid "[Simulating Circuit](simulation.ipynb) — the simulator's own options: Fock or bosonic states, saved states, Wigner functions."
+msgstr "[回路のシミュレーション](simulation.ipynb)：シミュレータ固有のオプション。フォック状態とボソニック状態、状態の保存、ウィグナー関数。"
+
+msgid "[Executing Circuit](execution.ipynb) — the same circuit on the machine."
+msgstr "[回路の実行](execution.ipynb)：同じ回路を実機で実行する。"
+
+msgid "[Gates & Operations](primitives/gates.md) — every operation, with its definition and its Heisenberg action."
+msgstr "[ゲートと操作](primitives/gates.md)：すべての操作の定義と、ハイゼンベルク描像での作用。"
