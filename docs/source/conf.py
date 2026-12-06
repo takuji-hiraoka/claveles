@@ -51,7 +51,7 @@ nb_execution_timeout = 1200
 
 numfig = True
 
-templates_path = []
+templates_path = ["_templates"]
 exclude_patterns = []
 
 # Two different classes really do share a short name: `Operation` in both `circuit.ops` and
@@ -134,6 +134,34 @@ bibtex_default_style = "unsrt"
 html_theme = "furo"
 html_static_path = ["_static"]
 html_css_files = ["custom.css"]
+# Furo's default sidebar, with the language switcher under the search box.
+html_sidebars = {
+    "**": [
+        "sidebar/brand.html",
+        "sidebar/search.html",
+        "sidebar/language.html",
+        "sidebar/scroll-start.html",
+        "sidebar/navigation.html",
+        "sidebar/ethical-ads.html",
+        "sidebar/scroll-end.html",
+    ],
+}
+
+# -- Translations ------------------------------------------------------------
+# https://www.sphinx-doc.org/en/master/usage/advanced/intl.html
+#
+# The English pages are the source. A translation lives in ``locales/<lang>/LC_MESSAGES/<page>.po``,
+# one catalog per page, and is built with ``-D language=<lang>`` into ``build/html/<lang>/``, next to
+# the English pages at the root. A message with no translation is shown in English, so a page that
+# changes in English stays complete: its new sentences appear in English until they are translated.
+
+locale_dirs = ["locales/"]
+gettext_compact = False
+# No source line numbers in the catalogs, so that editing an English page does not rewrite them.
+gettext_location = False
+
+# Languages offered by the switcher in the sidebar, with the directory each is published under.
+LANGUAGES = {"en": ("English", ""), "ja": ("日本語", "ja/")}
 
 
 # -- Machine translation -----------------------------------------------------
@@ -165,8 +193,24 @@ class UntranslatableAwareHTMLTranslator(HTML5Translator):
         return super().starttag(node, tagname, suffix, empty, **attributes)
 
 
+def add_language_links(app: Sphinx, pagename: str, templatename: str, context: dict, doctree: Node | None) -> None:  # noqa: ARG001
+    """Give the language switcher a relative link to this page in every language.
+
+    Each language is a separate build, so the link climbs from this page to the root of its own build,
+    then out to the root of the site, and back down into the other language's directory.
+    """
+    current = app.config.language or "en"
+    if current not in LANGUAGES:
+        return
+    to_site_root = "../" * pagename.count("/") + LANGUAGES[current][1].count("/") * "../"
+    context["language_links"] = [
+        (code, label, f"{to_site_root}{prefix}{pagename}.html", code == current)
+        for code, (label, prefix) in LANGUAGES.items()
+    ]
+
+
 def setup(app: Sphinx) -> None:
-    """Register the translator that marks code and math as untranslatable.
+    """Register the translator that marks code and math as untranslatable, and the language links.
 
     The ``notranslate`` class is a Google Translate convention, and the browser translation built
     into Chrome goes by the standard ``translate`` attribute instead -- so a page read through it
@@ -175,3 +219,4 @@ def setup(app: Sphinx) -> None:
     the element Sphinx already classed is enough to cover what is nested inside it.
     """
     app.set_translator("html", UntranslatableAwareHTMLTranslator, override=True)
+    app.connect("html-page-context", add_language_links)

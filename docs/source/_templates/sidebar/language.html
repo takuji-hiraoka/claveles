@@ -1,0 +1,27 @@
+<!--
+ Copyright 2026 OptQC Corp.
+
+ Licensed under the Apache License, Version 2.0 (the "License");
+ you may not use this file except in compliance with the License.
+ You may obtain a copy of the License at
+
+     http://www.apache.org/licenses/LICENSE-2.0
+
+ Unless required by applicable law or agreed to in writing, software
+ distributed under the License is distributed on an "AS IS" BASIS,
+ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ See the License for the specific language governing permissions and
+ limitations under the License.
+-->
+{%- if language_links %}
+<nav class="sidebar-language" aria-label="Language">
+  {%- for code, label, url, current in language_links %}
+  {%- if current %}
+  <span class="sidebar-language-current" lang="{{ code }}" aria-current="page">{{ label }}</span>
+  {%- else %}
+  <a class="sidebar-language-link" href="{{ url }}" lang="{{ code }}" hreflang="{{ code }}">{{ label }}</a>
+  {%- endif %}
+  {%- if not loop.last %}<span class="sidebar-language-separator" aria-hidden="true">/</span>{% endif %}
+  {%- endfor %}
+</nav>
+{%- endif %}

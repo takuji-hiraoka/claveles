@@ -1,0 +1,20 @@
+# Overrides of Sphinx's own Japanese messages.
+#
+# Sphinx's catalog puts a Japanese character right after the substituted reference ("%sの別名です。"),
+# which reStructuredText does not accept after the end of inline markup: every type alias in the API
+# reference then raises "Inline interpreted text ... without end-string". A space after the
+# reference keeps the markup valid.
+msgid ""
+msgstr ""
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#, python-format
+msgid "alias of %s"
+msgstr "%s の別名です。"
+
+#, python-format
+msgid "alias of TypeVar(%s)"
+msgstr "TypeVar(%s) のエイリアスです。"
